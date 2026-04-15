@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="tr">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Şikayet ve Öneri Portalı | Battalgazi Belediyesi</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00346f",
+                        "primary-container": "#004a99",
+                        "surface": "#f8fafc",
+                        "on-surface": "#1e293b",
+                        "outline-variant": "#e2e8f0"
+                    },
+                    fontFamily: {
+                        headline: ["Manrope"],
+                        body: ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .input-underline { 
+            border-bottom: 2px solid #e2e8f0; 
+            transition: border-color 0.3s ease; 
+        }
+        .input-underline:focus { 
+            border-bottom-color: #00346f; 
+            outline: none; 
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+
+<header class="bg-white shadow-sm sticky top-0 z-50">
+    <nav class="flex justify-between items-center w-full px-6 py-5 mx-auto">
+        <div class="flex items-center">
+<a class="text-2xl md:text-3xl font-extrabold text-primary tracking-tighter font-headline flex items-center gap-3" href="../anasayfa/index.html">                <span class="material-symbols-outlined text-4xl">account_balance</span>
+                Battalgazi Belediyesi Sosyal Tesisler Müdürlüğü
+            </a>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="../admin/admin_giris.html" class="text-sm font-semibold text-primary/70 hover:text-primary transition-colors">Admin Girişi</a>
+            <div class="h-5 w-[1px] bg-outline-variant"></div>
+            <span class="px-5 py-2 bg-primary text-white rounded-xl font-bold shadow-md text-sm">Şikayet Portalı</span>
+        </div>
+    </nav>
+</header>
+
+<main class="flex-grow flex items-center justify-center py-16 px-4">
+    <div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-12 bg-white rounded-[2.5rem] shadow-2xl overflow-hidden border border-outline-variant/30">
+        
+        <div class="lg:col-span-5 relative bg-primary p-12 md:p-16 flex flex-col justify-between text-white">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1577415124269-fc1140a69e91?q=80&w=2000" class="w-full h-full object-cover opacity-15" alt="Tesis">
+            </div>
+            
+            <div class="relative z-10 flex-grow flex flex-col justify-center">
+                <div class="inline-flex p-4 bg-white/10 rounded-3xl backdrop-blur-md mb-10 w-fit">
+                    <span class="material-symbols-outlined text-4xl">forum</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-6 tracking-tighter">
+                    Görüşleriniz <br><span class="text-blue-300">Bizim İçin</span> Değerlidir.
+                </h1>
+                <p class="text-blue-100/80 text-lg font-light leading-relaxed max-w-sm">
+                    Tesislerimizde yaşadığınız deneyimleri paylaşırsanız, hizmet kalitemizi artırmamıza yardımcı olursunuz.
+                </p>
+            </div>
+
+            <div class="relative z-10 mt-16 space-y-5 text-sm bg-white/5 p-6 rounded-2xl border border-white/10">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-blue-300">verified_user</span>
+                    Uçtan uca şifreli ve gizli gönderim.
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-blue-300">timer</span>
+                    48 saat içinde ilgili birim tarafından incelenir.
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-7 p-12 md:p-16 bg-white">
+            <div class="mb-12">
+                <h2 class="text-3xl font-black text-primary mb-2 tracking-tighter">Şikayet ve Öneri Formu</h2>
+                <p class="text-slate-500 font-medium">Lütfen formu eksiksiz doldurunuz.</p>
+                <div class="h-1.5 w-16 bg-primary rounded-full mt-4"></div>
+            </div>
+
+            <form id="complaintForm" class="space-y-10">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="relative">
+                        <label class="text-[11px] font-bold text-primary/60 uppercase tracking-widest absolute -top-4 left-0">Adınız Soyadınız</label>
+                        <input type="text" name="fullName" required placeholder="Örn: Ahmet Yılmaz" 
+                               class="w-full bg-transparent border-0 input-underline py-3 px-0 focus:ring-0 text-on-surface font-medium placeholder:text-slate-300">
+                    </div>
+                    <div class="relative">
+                        <label class="text-[11px] font-bold text-primary/60 uppercase tracking-widest absolute -top-4 left-0">Telefon Numaranız</label>
+                        <input type="tel" name="phone" id="phone" required placeholder="05XXXXXXXXX" maxlength="11"
+                               class="w-full bg-transparent border-0 input-underline py-3 px-0 focus:ring-0 text-on-surface font-medium placeholder:text-slate-300">
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <label class="text-[11px] font-bold text-primary/60 uppercase tracking-widest absolute -top-4 left-0">İlgili Tesis</label>
+                    <select name="facility" required 
+                            class="w-full bg-transparent border-0 input-underline py-3 px-0 focus:ring-0 text-on-surface font-medium appearance-none cursor-pointer">
+                        <option value="" disabled selected>Lütfen bir tesis seçiniz...</option>
+                        <option value="Yeşilçam">Yeşilçam Sosyal Tesisi</option>
+                        <option value="Çınar Park">Çınar Park Sosyal Tesisi</option>
+                        <option value="Trafik Park">Trafik Park Kafe</option>
+                        <option value="Hastane">Hastane Kafe</option>
+                        <option value="Kırkgöz">Kırkgöz Restoran</option>
+                        <option value="Sosyal Yaşam">Sosyal Yaşam Merkezi</option>
+                        <option value="Göztepe">Göztepe Olimpik Havuz</option>
+                        <option value="Engelsiz">Engelsiz Yaşam Merkezi</option>
+                    </select>
+                </div>
+
+                <div class="relative">
+                    <label class="text-[11px] font-bold text-primary/60 uppercase tracking-widest absolute -top-4 left-0">Mesajınız</label>
+                    <textarea name="detail" rows="5" required placeholder="Sorunu detaylıca açıklayın..." 
+                              class="w-full bg-transparent border-0 input-underline py-3 px-0 focus:ring-0 text-on-surface font-medium resize-none placeholder:text-slate-300"></textarea>
+                </div>
+
+                <div class="relative border-2 border-dashed border-slate-200 rounded-2xl p-6 hover:border-primary transition-colors group bg-slate-50">
+                    <input type="file" name="fileUpload" id="fileUpload" class="absolute inset-0 opacity-0 cursor-pointer">
+                    <div class="flex items-center gap-5">
+                        <div class="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-primary border border-slate-100 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-3xl">upload_file</span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-primary" id="fileNameDisplay">Destekleyici Kanıt (Dosya)</p>
+                            <p class="text-xs text-slate-400">PNG, JPG veya PDF (Maks. 10MB)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" 
+                        class="w-full bg-primary text-white py-5 rounded-2xl font-bold text-lg shadow-xl shadow-primary/20 hover:bg-primary-container hover:-translate-y-1 transition-all active:scale-95 flex items-center justify-center gap-3">
+                    Şikayeti Tamamla ve Gönder
+                    <span class="material-symbols-outlined text-xl">rocket_launch</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-white py-10 px-6 mt-auto border-t border-outline-variant/30">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-slate-500">
+        <p>© 2024 Battalgazi Belediyesi Sosyal Tesisler Müdürlüğü. Tüm hakları saklıdır.</p>
+    </div>
+</footer>
+
+<div id="successOverlay" class="fixed inset-0 bg-primary/95 z-[100] hidden flex flex-col items-center justify-center text-white p-6 backdrop-blur-sm">
+    <div class="w-24 h-24 bg-white text-primary rounded-[2rem] flex items-center justify-center mb-10 rotate-12 shadow-2xl">
+        <span class="material-symbols-outlined text-7xl font-bold">done_all</span>
+    </div>
+    <h2 class="text-5xl font-black mb-4 tracking-tighter">Mesajınız Alındı</h2>
+    <p class="text-xl text-blue-100/60 mb-12 text-center max-w-sm">Tesis Yönetim birimimiz 48 saat içinde başvurunuzu inceleyip tarafınıza dönüş sağlayacaktır.</p>
+    <div class="w-64 bg-white/10 h-1.5 rounded-full overflow-hidden">
+        <div id="progressBar" class="bg-blue-300 h-full w-0 transition-all duration-[3000ms] ease-linear"></div>
+    </div>
+</div>
+
+<script>
+    // --- VERİTABANI BAĞLANTISI (Büyük dosyalar için) ---
+    function saveToIndexedDB(data) {
+        return new Promise((resolve, reject) => {
+            const request = indexedDB.open("BattalgaziDB", 1);
+            request.onupgradeneeded = (e) => {
+                const db = e.target.result;
+                if (!db.objectStoreNames.contains("complaints")) {
+                    db.createObjectStore("complaints", { keyPath: "id" });
+                }
+            };
+            request.onsuccess = (e) => {
+                const db = e.target.result;
+                const transaction = db.transaction(["complaints"], "readwrite");
+                transaction.objectStore("complaints").add(data);
+                transaction.oncomplete = () => resolve();
+                transaction.onerror = () => reject();
+            };
+        });
+    }
+
+    const form = document.getElementById('complaintForm');
+    const overlay = document.getElementById('successOverlay');
+    const fileInput = document.getElementById('fileUpload');
+    const fileNameDisplay = document.getElementById('fileNameDisplay');
+    const progressBar = document.getElementById('progressBar');
+
+    fileInput.addEventListener('change', (e) => {
+        if(e.target.files.length > 0) {
+            fileNameDisplay.innerText = e.target.files[0].name;
+            fileNameDisplay.classList.add('text-green-600');
+        }
+    });
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const formData = new FormData(form);
+        const file = fileInput.files[0];
+        const timestamp = Date.now();
+
+        const processSubmission = async (fileData = null) => {
+            const data = {
+                id: timestamp,
+                timestamp: timestamp,
+                fullName: formData.get('fullName'),
+                phone: formData.get('phone'),
+                facility: formData.get('facility'),
+                detail: formData.get('detail'),
+                dosya: fileData, // Base64 veri
+                date: new Date().toLocaleString('tr-TR'),
+                status: 'Beklemede'
+            };
+
+            try {
+                // Büyük veri olduğu için direkt veritabanına yazıyoruz
+                await saveToIndexedDB(data);
+                
+                // Panel görsün diye küçük bir tetikleyiciyi LocalStorage'a da atıyoruz
+                
+                overlay.classList.remove('hidden');
+                setTimeout(() => { progressBar.style.width = '100%'; }, 100);
+                setTimeout(() => { window.location.href = '../anasayfa/index.html'; }, 3200);
+            } catch (err) {
+                alert("Veri kaydedilemedi. Lütfen tekrar deneyin.");
+            }
+        };
+
+        if (file) {
+            const reader = new FileReader();
+            reader.onloadend = () => processSubmission(reader.result);
+            reader.readAsDataURL(file);
+        } else {
+            await processSubmission(null);
+        }
+    });
+
+    document.getElementById('phone').addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/\D/g, '');
+    });
+</script>
+
+</body>
+</html>

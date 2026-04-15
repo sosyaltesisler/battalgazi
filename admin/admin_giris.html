@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html class="light" lang="tr">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Yönetim Paneli Girişi | Battalgazi Belediyesi</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        :root { --primary-blue: #1e3a8a; --secondary-blue: #3b82f6; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: radial-gradient(circle at top right, #f8fafc, #e2e8f0);
+        }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+        }
+        .input-focus-effect:focus-within { transform: translateY(-2px); transition: all 0.3s ease; }
+        .blob {
+            position: absolute; width: 500px; height: 500px;
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.05) 0%, rgba(59, 130, 246, 0.05) 100%);
+            border-radius: 50%; filter: blur(80px); z-index: -1;
+            animation: move 20s infinite alternate;
+        }
+        @keyframes move { from { transform: translate(-10%, -10%); } to { transform: translate(10%, 10%); } }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-8px); }
+        }
+        .shake-error { animation: shake 0.4s ease-in-out; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative overflow-hidden">
+    
+    <div class="blob top-0 left-0"></div>
+    <div class="blob bottom-0 right-0" style="animation-delay: -10s;"></div>
+
+    <main class="flex-grow flex items-center justify-center px-6 py-12">
+        <div class="w-full max-w-md">
+            <div class="flex flex-col items-center mb-8">
+                <div class="w-20 h-20 bg-white p-3 rounded-2xl shadow-xl mb-4 border border-slate-100">
+                    <img src="https://sosyaltesis.battalgazi.bel.tr/assets/img/logo.png" alt="Belediye Logo" class="w-full h-full object-contain">
+                </div>
+                <div class="text-center">
+                    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Battalgazi Belediyesi</h1>
+                    <div class="flex items-center justify-center gap-2 mt-2">
+                        <span class="h-[1px] w-8 bg-blue-600"></span>
+                        <p class="text-blue-600 text-xs font-bold uppercase tracking-[0.2em]">Yönetim Portalı</p>
+                        <span class="h-[1px] w-8 bg-blue-600"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-3xl overflow-hidden transition-all" id="mainCard">
+                <div class="p-8 md:p-10">
+                    <div class="mb-8">
+                        <h2 class="text-2xl font-bold text-slate-800">Hoş Geldiniz</h2>
+                        <p class="text-slate-500 text-sm mt-1">Lütfen yönetici bilgilerinizi kullanarak giriş yapın.</p>
+                    </div>
+
+                    <form class="space-y-5" id="loginForm">
+                        <div class="space-y-2 group input-focus-effect">
+                            <label class="block text-xs font-bold text-slate-500 ml-1 uppercase tracking-wider" for="username">Kullanıcı Adı</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-600 transition-colors" style="font-size: 20px;">person</span>
+                                <input class="w-full pl-12 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 focus:bg-white transition-all outline-none text-slate-700 font-medium" 
+                                       id="username" name="username" placeholder="Örn: admin" required type="text"/>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 group input-focus-effect">
+                            <label class="block text-xs font-bold text-slate-500 ml-1 uppercase tracking-wider" for="password">Şifre</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-600 transition-colors" style="font-size: 20px;">lock</span>
+                                <input class="w-full pl-12 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 focus:bg-white transition-all outline-none text-slate-700 font-medium" 
+                                       id="password" name="password" placeholder="••••••••" required type="password"/>
+                            </div>
+                        </div>
+
+                        <div class="hidden flex items-center gap-3 p-4 rounded-xl bg-red-50 text-red-600 text-sm font-semibold border border-red-100" id="errorMessage">
+                            <span class="material-symbols-outlined" style="font-size: 20px;">error_outline</span>
+                            Kimlik bilgileri geçersiz! Tekrar deneyin.
+                        </div>
+
+                        <button class="w-full py-4 px-6 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-xl shadow-lg shadow-blue-700/20 hover:shadow-blue-700/40 active:scale-95 transition-all flex items-center justify-center gap-3 mt-8" type="submit">
+                            Sisteme Giriş Yap
+                            <span class="material-symbols-outlined" style="font-size: 20px;">login</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="px-8 py-5 bg-slate-50/50 border-t border-slate-100 flex justify-between items-center">
+                    <a class="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors" href="#">Şifremi Unuttum</a>
+                    <div class="flex items-center gap-1.5 py-1.5 px-3 bg-white rounded-lg shadow-sm border border-slate-200">
+                        <span class="material-symbols-outlined text-green-500" style="font-size: 16px; font-variation-settings: 'FILL' 1;">verified_user</span>
+                        <span class="text-[10px] text-slate-600 font-bold uppercase tracking-widest">GÜVENLİ ERİŞİM</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center">
+                <a class="group inline-flex items-center gap-2 text-slate-500 hover:text-blue-700 transition-all text-sm font-bold" href="../anasayfa/index.html">
+                    <span class="material-symbols-outlined transition-transform group-hover:-translate-x-1" style="font-size: 18px;">arrow_back</span>
+                    Vatandaş Portalı'na Dön
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="w-full py-6 text-center">
+        <p class="text-slate-400 text-xs font-medium">© 2026 Battalgazi Belediyesi | Bilgi İşlem Müdürlüğü</p>
+    </footer>
+
+    <script>
+        // 1. OTURUM KONTROLÜ (LocalStorage'a çekildi, yönetim paneli ile uyumlu hale getirildi)
+        // Eğer zaten giriş yapılmışsa direkt panele yönlendir.
+        if (localStorage.getItem('admin_session')) {
+            window.location.replace('../panel/yonetim_paneli.html');
+        }
+
+        // 2. FORM GÖNDERME İŞLEMİ
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const btn = e.target.querySelector('button');
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            const errorMsg = document.getElementById('errorMessage');
+            const card = document.getElementById('mainCard');
+
+            // SABİT BİLGİLER
+            const VALID_USER = "Malatya";
+            const VALID_PASS = "Malatya44";
+
+            btn.innerHTML = 'Doğrulanıyor...';
+            btn.disabled = true;
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+            errorMsg.classList.add('hidden');
+
+            setTimeout(() => {
+                if (user === VALID_USER && pass === VALID_PASS) {
+                    // GİRİŞ BAŞARILI: Yönetim panelinin beklediği 'admin_session' anahtarını kullanıyoruz.
+                    localStorage.setItem('admin_session', 'active_' + Date.now());
+                    
+                    // Küçük bir gecikmeyle yönlendir (Hafızaya yazılması garanti olsun)
+                    window.location.replace('../panel/yonetim_paneli.html'); 
+                } else {
+                    // GİRİŞ HATALI
+                    errorMsg.classList.remove('hidden');
+                    btn.innerHTML = 'Sisteme Giriş Yap <span class="material-symbols-outlined" style="font-size: 20px;">login</span>';
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-80', 'cursor-not-allowed');
+                    
+                    card.classList.add('shake-error');
+                    setTimeout(() => card.classList.remove('shake-error'), 400);
+                }
+            }, 800);
+        });
+    </script>
+</body>
+</html>

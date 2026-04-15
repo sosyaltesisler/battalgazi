@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Battalgazi Belediyesi - Sosyal Tesisler</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#ffb694",
+                        "primary-container": "#004a99",
+                        "on-secondary-fixed-variant": "#364766",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "secondary": "#4e5f7f",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#c6d7fd",
+                        "surface-container": "#ededf5",
+                        "secondary-fixed-dim": "#b6c7ec",
+                        "background": "#f9f9ff",
+                        "on-primary": "#ffffff",
+                        "outline": "#737783",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "on-background": "#191c21",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#c2c6d3",
+                        "surface-bright": "#f9f9ff",
+                        "tertiary-container": "#833301",
+                        "tertiary-fixed": "#ffdbcc",
+                        "secondary-fixed": "#d7e2ff",
+                        "inverse-on-surface": "#f0f0f8",
+                        "inverse-surface": "#2e3036",
+                        "on-surface-variant": "#424751",
+                        "tertiary": "#5f2200",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#255dad",
+                        "surface-container-high": "#e7e8ef",
+                        "on-primary-fixed-variant": "#00458f",
+                        "primary": "#00346f",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#abc7ff",
+                        "primary-fixed": "#d7e2ff",
+                        "on-secondary-container": "#4d5d7e",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e2e2e9",
+                        "on-secondary-fixed": "#081b38",
+                        "inverse-primary": "#abc7ff",
+                        "on-surface": "#191c21",
+                        "on-tertiary-container": "#ffa77e",
+                        "on-primary-container": "#9bbdff",
+                        "surface-dim": "#d9d9e1",
+                        "surface-container-low": "#f3f3fa",
+                        "on-tertiary-fixed": "#351000",
+                        "on-primary-fixed": "#001b3f",
+                        "surface-variant": "#e2e2e9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f9f9ff; color: #191c21; }
+        h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .hero-gradient { background: linear-gradient(135deg, #00346f 0%, #004a99 100%); }
+        .glass-header { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .hero-fade { transition: opacity 1s ease-in-out; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<header class="bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm dark:shadow-none docked full-width top-0 sticky z-50">
+    <nav class="flex justify-between items-center w-full px-4 py-4 max-w-[100%] mx-auto">
+        <div class="flex items-center">
+            <a class="text-2xl md:text-3xl font-extrabold text-blue-900 dark:text-blue-100 tracking-tighter font-headline hover:opacity-90 transition-opacity" href="index.html">
+                Battalgazi Belediyesi Sosyal Tesisler Müdürlüğü
+            </a>
+        </div>
+
+        <div class="flex items-center gap-6 ml-12">
+            <a href="../admin/admin_giris.html" class="text-blue-900 dark:text-blue-100 font-bold hover:text-blue-700 transition-colors text-lg">
+                Admin Girişi
+            </a>
+            <a href="../sikayet/sikayet_formu.html" class="bg-blue-900 text-white px-8 py-3 rounded-xl font-bold shadow-lg hover:bg-blue-800 transition-all active:scale-95 text-lg">
+                Şikayet Formu
+            </a>
+        </div>
+    </nav>
+</header>
+<main>
+<section class="relative w-full h-[614px] md:h-[716px] overflow-hidden bg-surface-container-low">
+    <div id="hero-slider-container" class="absolute inset-0">
+        <div class="absolute inset-0 w-full h-full">
+    <img id="hero-image-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRkF3rkJCB_AY6mh6EKn-HAO47A4643mr3sC8zQ7MBEBrqeDN8LLkghi8gWfQhDydKl8L3CydP333dfGTxR3-dgdYyu_gbiZ-HSQUj3UmpD57CJ5SV_jWpMl6Gv67BV02OUsqY2AOFrS_fE4nMNQ_pMknApdgemN8KKThkcWeB9Ps3LPBAxVRbNfC4oeyiO6LxOPeaithyyyNF6WdT7-u9mKxGSikH247Ice7LuN348WpyMS5DlaAWIDYr42b3YVBa-lR2GTC6Hm8" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000" style="opacity: 1;">
+    <img id="hero-image-2" src="" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000" style="opacity: 0;">
+</div>
+    
+    <div class="absolute inset-0 bg-black/40 flex items-center px-12 z-10">
+        <div class="max-w-2xl">
+            <h2 id="hero-title" class="text-white text-5xl md:text-7xl font-extrabold mb-4 tracking-tighter transition-opacity duration-500">Yeşilçam Sosyal Tesisi</h2>
+            <p id="hero-desc" class="hidden"></p>
+            <a class="inline-flex items-center gap-2 bg-white text-primary px-8 py-4 rounded-xl font-bold shadow-xl hover:bg-slate-100 transition-all" href="#explore">Tesisleri Keşfet <span class="material-symbols-outlined">arrow_downward</span></a>
+        </div>
+    </div>
+
+    <div id="hero-dots" class="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 z-20">
+        </div>
+</section>
+
+<section class="py-24 px-6 max-w-7xl mx-auto" id="explore">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<div class="max-w-2xl">
+<h2 class="text-primary text-4xl md:text-5xl font-extrabold tracking-tighter mb-4 leading-tight">Her An İçin Sosyal Alanlar</h2>
+<p class="text-on-surface-variant text-lg leading-relaxed">Kaliteli hizmet ve mimari mükemmellik aracılığıyla toplumu bir araya getirmek için tasarlanmış sosyal tesis ağımızı keşfedin.</p>
+</div>
+<div class="flex gap-2 p-1 bg-surface-container-low rounded-full">
+<button class="bg-primary-container text-white px-6 py-2 rounded-full font-medium text-sm transition-all backdrop-blur-sm">Tüm Alanlar</button>
+<button class="text-on-surface-variant px-6 py-2 rounded-full font-medium text-sm hover:bg-surface-container-high transition-all">Kafeler</button>
+<button class="text-on-surface-variant px-6 py-2 rounded-full font-medium text-sm hover:bg-surface-container-high transition-all">Rekreasyon</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-outline-variant/15 flex flex-col h-full">
+<div class="relative aspect-[16/10] overflow-hidden">
+<img alt="modern kafe iç mekanı" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjzks_pP0CDQ0uyd60rp-ihDWtrdFkk8Xd_eDC9Bh-k3TM6-Nie1XDtO06UErzmxl6ke2JYBi3ihOWIim4iuQS63xQhVKukg93rGItcURBLJXVnhhIt74SyPFw3dTrnZrlqhuJ3RW67e1WsItHBXBCj-KPrNYbaBGCBM_ZViPpODXTMJK5soNiS1OZOtI08F7qCbX-Ys-MuxOb3FcvwigYR7YO-KV6dTbTL-JQLynaMIJnUi_x7-QPOhlLFkTw0I0sH5JnBuGnjYc"/>
+<div class="absolute top-4 left-4">
+<span class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-primary uppercase tracking-widest shadow-sm">Restoran - Kafe</span>
+</div>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<h3 class="text-2xl font-bold text-primary mb-2 tracking-tight">
+    <a href="https://sosyaltesis.battalgazi.bel.tr/yesilcam/" target="_blank" class="hover:text-blue-700 transition-colors">
+        Yeşilçam Sosyal Tesisi
+    </a>
+</h3>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed flex-grow">
+"Yüksek tavanlı, geniş oturma alanlarına sahip ferah salonumuzla sizi ağırlamaya hazırız. Estetik detaylarla zenginleştirilmiş iç mekanımız ve şehrin ruhunu içeriye taşıyan dev pencerelerimizle, sosyal tesis anlayışını bir üst seviyeye taşıyoruz. Hem şık bir akşam yemeği hem de huzurlu bir kahve molası için tasarlanan bu modern atmosferde kendinizi ayrıcalıklı hissedeceksiniz.</p>
+<div class="flex items-center justify-between mt-auto pt-6 border-t border-surface-container-high">
+<a class="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all" href="tel:05326593832">
+<span class="material-symbols-outlined text-lg">call</span> 0532 659 38 32
+                        </a>
+<span class="text-xs text-on-surface-variant font-medium">Açılış 08:00 - 23:00</span>
+</div>
+</div>
+</div>
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-outline-variant/15 flex flex-col h-full">
+<div class="relative aspect-[16/10] overflow-hidden">
+<img alt="doğa parkı" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDl_t9zly608CDMY5d_GF8HI3hvCeqGXp0ZCe3JhDEHCLJCxblHobcLGtQBx5j4TE2qQJZpuRb3dmz2-AnWZ7ViZ_ZNIkv_V-sDdasvgEcaXUstT0RuEtZHPb0QjHBuqAcNisIrBW9bzYl8YVma3PFgOannFBCSdjC9ZJPzwbQmvLK0SsivPGKhZ6kek2Vng3A2M5pXaF6h44Kn41kOgqlY73JgS3pBTcrz9b9AwozKueYboXVvb1O0GzmkNWKtkXxS_GvNLAfR-4k"/>
+<div class="absolute top-4 left-4">
+<span class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-primary uppercase tracking-widest shadow-sm">Restoran - Kafe</span>
+</div>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<h3 class="text-2xl font-bold text-primary mb-2 tracking-tight">
+    <a href="https://sosyaltesis.battalgazi.bel.tr/cinar/" target="_blank" class="hover:text-blue-700 transition-colors">
+        Çınar Park Sosyal Tesisi
+    </a>
+</h3>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed flex-grow">Battalgazi’nin simgesi haline gelen asırlık çınar ağaçlarının altında, doğanın kalbinde yer alan Çınar Park Sosyal Tesisi sizi bekliyor. Şehrin gürültüsünden uzaklaşıp kuş sesleri eşliğinde çayınızı yudumlayabileceğiniz bu özel mekan, ferah atmosferi ve tarihi dokusuyla ruhunuzu dinlendirecek. İster ailenizle keyifli bir hafta sonu kahvaltısı, ister dostlarınızla huzurlu bir akşam sohbeti için Çınar Park, Malatya’nın en serin ve nezih köşesi.</p>
+<div class="flex items-center justify-between mt-auto pt-6 border-t border-surface-container-high">
+<a class="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all" href="tel:05350461599">
+<span class="material-symbols-outlined text-lg">call</span> 0535 046 15 99
+                        </a>
+<span class="text-xs text-on-surface-variant font-medium">Açılış 08:00 - 23:00</span>
+</div>
+</div>
+</div>
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-outline-variant/15 flex flex-col h-full">
+<div class="relative aspect-[16/10] overflow-hidden">
+<img alt="kültür merkezi" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5BPmSWt8vbUHS0kmb0kdVex0W1DcSSJOD-2BkKyy8WC9qGaF1IjT4e14bavH9mTowVCTNLXv157MkRzswVIqet-GZBS_V_grlsNjiVBbYgLR1mAaLPODM5MiakaT7R3XVJgF6z8WN_dKBK_Ycl23lkraqT1pkN0IybJj4aNzDkDRu_Lfj-GgfZKJFzHoiTawwvl2jRIodLtkTl86qWP4frioDn8akl9YcJns0ip23TsvPGssZLPZsU74GjOPsxfYwg2zHNf4_5xA"/>
+<div class="absolute top-4 left-4">
+<span class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-primary uppercase tracking-widest shadow-sm">Kafe - Fast Food</span>
+</div>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<h3 class="text-2xl font-bold text-primary mb-2 tracking-tight">
+    <a href="https://sosyaltesis.battalgazi.bel.tr/trafikpark/" target="_blank" class="hover:text-blue-700 transition-colors">
+        Trafik Park Kafe
+    </a>
+</h3>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed flex-grow">Battalgazi Trafik Park Kafe, minik misafirlerimize trafik kurallarını eğlenceli bir şekilde öğretirken, ailelere de huzur dolu bir ortamda mola verme imkanı sunuyor. Çocuklarınız özel parkurda güvenle vakit geçirip trafik bilinci kazanırken, siz de modern kafemizde taze lezzetlerimizin ve kaliteli hizmetimizin tadını çıkarabilirsiniz. Geleceğin bilinçli sürücülerini yetiştirdiğimiz bu özel noktada, her yaşa hitap eden bir keyif var.</p>
+<div class="flex items-center justify-between mt-auto pt-6 border-t border-surface-container-high">
+<a class="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all" href="tel:05326593732">
+<span class="material-symbols-outlined text-lg">call</span> 0532 659 37 32
+                        </a>
+<span class="text-xs text-on-surface-variant font-medium">Açılış 10:00 - 23:00</span>
+</div>
+</div>
+</div>
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-outline-variant/15 flex flex-col h-full">
+    <div class="relative aspect-[16/10] overflow-hidden">
+        <img alt="restoran sunumu" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1XVty0Qi8zIpmOHGM733-PH-CZva-4p4gohHe4rneTcH5vef67LqSKCrpXuevXUXV1f9GSDDF-PPFMhwMRssd9wI6ZwmGDjzQ7lY2YklecxHmhNNm5dybzAF-vV_fl_5n8bClJTWtUm4iWH8gtHtey-BETRgDb5br8ju9bbh6qblDcshiy__9xB023kJW2k1TbsrjWt-jxjXf5qZm4iIxrrFohDrswigphWFs4kcSyWMTMfJkR3JjA13THf53OTXw2LaFwJG8Pkc"/>
+        
+        <div class="absolute top-4 left-4">
+            <span class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-primary uppercase tracking-widest shadow-sm">
+                KAFE - FAST FOOD
+            </span>
+        </div>
+        </div> <div class="p-8 flex flex-col flex-grow">
+        <h3 class="text-2xl font-bold text-primary mb-2 tracking-tight">
+            <a href="https://sosyaltesis.battalgazi.bel.tr/hastanecafe/" target="_blank" class="hover:text-blue-700 transition-colors">
+                Hastane Kafe
+    </a>
+</h3><p class="text-on-surface-variant text-sm mb-6 leading-relaxed flex-grow">Battalgazi Belediyesi Hastane Kafe Sosyal Tesisi, hastane yoğunluğu içinde size nefes aldıracak, huzurlu bir mola alanı sunuyor. Modern tasarımı ve güler yüzlü hizmet anlayışıyla, hem hasta yakınlarımızın hem de vatandaşlarımızın dinlenebileceği sıcak bir ortam hazırladık. Kaliteli kahve seçeneklerimiz ve taze lezzetlerimizle, günün her saatinde yanınızdayız.</p>
+<div class="flex items-center justify-between mt-auto pt-6 border-t border-surface-container-high">
+<a class="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all" href="tel:05335809511">
+<span class="material-symbols-outlined text-lg">call</span> 0533 580 95 11
+                        </a>
+<span class="text-xs text-on-surface-variant font-medium">Açılış 08:00 - 21:00</span>
+</div>
+</div>
+</div>
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-outline-variant/15 flex flex-col h-full">
+    <div class="relative aspect-[16/10] overflow-hidden">
+        <img alt="bahçe kafe" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqDk5NhbF_vGufe17atVn8I-ygP9msP_0aNsEL2xcHAnefPrtIIbcsaR-4YDwAgjRec1F6GiS_ts3Mhb-oKs9NoggGEtU0xNC2PkwkyxnWpoWDd1pBU1vax3xCalYz8-ttCCY0QPnV7BKETzkqkMfJYTUgwrc3r5AGwK38yQeYdhHeti6F48y4WOO8Z6S4_mJOaNC1IENzBCNr8JdXtxioKflC5ul0JyiEgNKAMohIcako4pwplGkbzfIfK5KArPKvN_acVtZuMYM"/>
+        
+        <div class="absolute top-4 left-4">
+            <span class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-primary uppercase tracking-widest shadow-sm">
+                RESTORAN - KAFE
+            </span>
+        </div>
+        </div>
+    <div class="p-8 flex flex-col flex-grow">
+        <h3 class="text-2xl font-bold text-primary mb-2 tracking-tight">
+            <a href="https://sosyaltesis.battalgazi.bel.tr/kirkgoz/" target="_blank" class="hover:text-blue-700 transition-colors">
+                Kırkgöz Restoran
+    </a>
+</h3>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed flex-grow">Malatya’nın doğal güzelliğiyle bütünleşen Kırkgöz Sahil Kafe & Restaurant, sizi sahilin en güzel noktasında eşsiz bir gastronomi yolculuğuna davet ediyor. Baraj gölü manzarasına karşı, doğayla iç içe bir atmosferde sunulan zengin menümüzle hem ruhunuzu hem de damak tadınızı ödüllendirin. Şehrin gürültüsünden uzak, huzur dolu bir yemek deneyimi için yeni durağınız burası.</p>
+<div class="flex items-center justify-between mt-auto pt-6 border-t border-surface-container-high">
+<a class="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all" href="tel:05337193844">
+<span class="material-symbols-outlined text-lg">call</span> 0533 719 38 44
+                        </a>
+<span class="text-xs text-on-surface-variant font-medium">Açılış 08:00 - 22:00</span>
+</div>
+</div>
+</div>
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-outline-variant/15 flex flex-col h-full">
+    <div class="relative aspect-[16/10] overflow-hidden">
+        <img alt="modern sosyal alan" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIBDxdH1qC4t6YjfNQLpoP0f2tUCOsKUALMe3Jlym4WQ37ZEpdvj3o9A3UwwXa63aMyLPSXfvyWFv2-oIH_Yk6X_1-_9thmjXtqv6P4Z7qKSekU9IEb5_GpPpaJ55Oq0xpiN-MW6TymEIiVYtCapdu-mIAyyPwzBgbTI-UX3M328oYAt7zR8o18QDHs-plXAD9V-G_k-Lvwz-WzRTX82bmqAtItteR_6d_Dbj10D6Ib89wtMFf5CF0tj81kQYA3IfSV_93elA2QoM"/>
+        
+        <div class="absolute top-4 left-4">
+            <span class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-primary uppercase tracking-widest shadow-sm">
+                SPOR VE YAŞAM MERKEZİ
+            </span>
+        </div>
+    </div>
+<div class="p-8 flex flex-col flex-grow">
+<h3 class="text-2xl font-bold text-primary mb-2 tracking-tight">Sosyal Yaşam Merkezi</h3>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed flex-grow">Battalgazi Belediyesi Sosyal Yaşam Merkezi, sadece bir spor salonu değil; her yaştan vatandaşımızın aktif, sağlıklı ve keyifli bir yaşam sürdürebileceği dev bir komplekstir. Modern altyapısı, geniş kullanım alanları ve profesyonel eğitmen kadrosuyla fitness’tan yüzmeye, sanatsal kurslardan sosyal aktivitelere kadar hayatınıza değer katacak her şeyi tek çatı altında topluyoruz. Malatya genelinde yoğun ilgi gören merkezimizde, siz de kendinize ve sevdiklerinize vakit ayırmanın mutluluğunu yaşayın.</p>
+<div class="flex items-center justify-between mt-auto pt-6 border-t border-surface-container-high">
+<a class="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all" href="tel:+904225040045">
+<span class="material-symbols-outlined text-lg">call</span> 0422 504 00 45
+                        </a>
+<span class="text-xs text-on-surface-variant font-medium">Açılış 08:00 - 23:00</span>
+</div>
+</div>
+</div>
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-outline-variant/15 flex flex-col h-full">
+    <div class="relative aspect-[16/10] overflow-hidden">
+        <img alt="millet bahçesi bahçesi" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6ZvxK6OBaNw2wCrMd_wDDBi-fhYUMsZL6jT-K4nVFP_ICpidyIj3vyv17Q-PbEOjj5DdF0GT2N13OCOVm4RvtFHJ-rO0mmsw0cDLDrl2hkDGn2kx9bX3rid7U77-ES348zwHpNmzukZ2SnsksuSc78SFK2t7t_inZoKxIrliJCa9C90JCQ0gyazXW1zhjCUAVc2htiXkyoCvIjCy3jR8em_H179rEQmdcRQAm8hm5cV1r6lI1UkYT8L6MFfXBfsnjUzt7dwnZFpY"/>
+        
+        <div class="absolute top-4 left-4">
+            <span class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-primary uppercase tracking-widest shadow-sm">
+                SPOR KOMPLEKSİ
+            </span>
+        </div>
+    </div>
+<div class="p-8 flex flex-col flex-grow">
+<h3 class="text-2xl font-bold text-primary mb-2 tracking-tight">Göztepe Olimpik Havuz</h3>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed flex-grow">Sağlıklı bir yaşam ve profesyonel bir spor kariyeri için kulvarlarımız sizi bekliyor! Göztepe Hatice Akbaş Yarı Olimpik Yüzme Havuzu’nda, her yaş grubuna uygun yüzme eğitimlerimizle ilçemizde spor kültürünü yaygınlaştırıyoruz. Uzman antrenörlerimiz eşliğinde, modern ve hijyenik tesisimizde hem yüzme öğrenmek hem de lisanslı bir sporcu olma yolunda ilk adımı atmak için sizleri havuzumuza davet ediyoruz.</p>
+<div class="flex items-center justify-between mt-auto pt-6 border-t border-surface-container-high">
+<a class="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all" href="tel:05337193944">
+<span class="material-symbols-outlined text-lg">call</span> 0533 719 39 44
+                        </a>
+<span class="text-xs text-on-surface-variant font-medium">Açılış 08:00 - 22:00</span>
+</div>
+</div>
+</div>
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-outline-variant/15 flex flex-col h-full">
+    <div class="relative aspect-[16/10] overflow-hidden">
+        <img alt="engelsiz yaşam merkezi" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZjbfiVgu7lqGxJ_Wck1E6mEQIxQ17p6MdbEumHp9nAR0sUdc-XChHDN-t05pQn15BRjCgAmKV0CTMD72unfmMdSatTDkL3MB04KHX37pRddQ6BJDVGZ7vBEAMBDEX-VHYKuEuKR1ln8ul-FjlshPfI-K2-clrI5Rl0Hdidn7z5KU42N9Pt0uDCYTudkI8ipviydQgUSTOPouGUIooI9xd7gFmr9z2wY2vINZlbBbqCqJI28apIWq18AWwaveJdJYn6rJyb6uFwXc"/>
+        
+        <div class="absolute top-4 left-4">
+            <span class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-primary uppercase tracking-widest shadow-sm">
+                REHABİLİTASYON MERKEZİ
+            </span>
+        </div>
+        </div>
+    <div class="p-8 flex flex-col flex-grow">
+        <h3 class="text-2xl font-bold text-primary mb-2 tracking-tight">Engelsiz Yaşam Merkezi</h3>
+        <p class="text-on-surface-variant text-sm mb-6 leading-relaxed flex-grow">Battalgazi Belediyesi Engelsiz Yaşam Merkezi olarak, özel gereksinimli bireylerimizin hayat kalitesini artırmak ve toplumsal yaşama tam katılımlarını sağlamak için profesyonel bir kadroyla hizmet veriyoruz. Fizik tedaviden dil ve konuşma terapisine, hidroterapiden atlı terapiye (hipoterapi) kadar geniş bir yelpazede sunduğumuz rehabilitasyon programlarıyla her bireyin gelişim yolculuğuna özel çözümler üretiyoruz. Tüm eğitimlerin ücretsiz olduğu merkezimizde, öğrencilerimizi evlerinden servisimizle alıyor, sevgiyle eğitip güvenle evlerine ulaştırıyoruz.</p>
+        
+        <div class="flex items-center justify-between mt-auto pt-6 border-t border-surface-container-high">
+            <a class="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all" href="tel:+904225026000">
+                <span class="material-symbols-outlined text-lg">call</span> 0422 502 60 00
+            </a>
+            <span class="text-xs text-on-surface-variant font-medium"></span>
+        </div>
+</div>
+</div>
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-outline-variant/15 flex flex-col h-full">
+    <div class="relative aspect-[16/10] overflow-hidden">
+        <img alt="spor kompleksi" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3F5qsEeDpNEFre8mjNBDUzRcm3LgcLUW1dbLg7V6TBGedXhvkCHHvU2qVaVQJOFwzDcjpEv39afhCM1pjU0yoO3FwhoPKf1wXmHJkbOjROe9LGx2p8MFMm303nfcYcD-kZINIkxxUKV9sV6tkTINgge4ZAwMD1VPRNskai7onSJJVvlqBzLyC68KTWMZnc1gzADeSGx5iQujATUv2ptrs12Cu8eGTbOU-umNKhLFMS9JD1NmxVuBbFChXDgR3Dz3gBkmyNNWnI4E"/>
+        
+        <div class="absolute top-4 left-4 z-10">
+            <span class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-primary uppercase tracking-widest shadow-sm">
+                DÜĞÜN SALONU
+            </span>
+        </div>
+    </div>
+<div class="p-8 flex flex-col flex-grow">
+<h3 class="text-2xl font-bold text-primary mb-2 tracking-tight">Kırkgöz Düğün Salonu</h3>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed flex-grow">Kırkgöz Sahil Park Düğün Bahçesi olarak, en özel gününüzü doğanın kalbinde, gökyüzü ve suyun buluştuğu eşsiz bir atmosferde unutulmaz kılıyoruz. Modern tasarımı, geniş peyzaj alanları ve profesyonel hizmet anlayışımızla, mutluluğa attığınız ilk adımda yanınızdayız. Size sadece anın tadını çıkarmak, bize ise bu anı ölümsüzleştirmek kalıyor.</p>
+<div class="flex items-center justify-between mt-auto pt-6 border-t border-surface-container-high">
+<a class="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all" href="tel:05337193844">
+<span class="material-symbols-outlined text-lg">call</span> 0533 719 38 44
+                        </a>
+<span class="text-xs text-on-surface-variant font-medium"></span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-primary py-20 px-6 overflow-hidden relative">
+<div class="absolute right-0 top-0 w-1/3 h-full bg-white/5 -skew-x-12"></div>
+<div class="max-w-7xl mx-auto relative z-10 flex flex-col md:flex-row items-center justify-between gap-12">
+<div class="max-w-xl">
+<h2 class="text-white text-4xl md:text-5xl font-extrabold tracking-tight mb-6">Kalite ve Erişilebilirlik Taahhüdümüz</h2>
+<p class="text-on-primary-container text-lg leading-relaxed mb-8">Battalgazi Belediyesi Sosyal Tesisleri, tüm vatandaşlar için canlı yaşam alanları yaratarak erişilebilir fiyatlarla yüksek standartlı hizmet sunmayı hedeflemektedir.</p>
+<div class="flex flex-wrap gap-4">
+<div class="flex items-center gap-3 bg-white/10 backdrop-blur px-6 py-4 rounded-xl border border-white/20">
+<span class="material-symbols-outlined text-white text-3xl">verified</span>
+<div class="text-white">
+<div class="text-sm opacity-80">Sertifikalı Kalite</div>
+<div class="font-bold">ISO 9001:2015</div>
+</div>
+</div>
+<div class="flex items-center gap-3 bg-white/10 backdrop-blur px-6 py-4 rounded-xl border border-white/20">
+<span class="material-symbols-outlined text-white text-3xl">restaurant</span>
+<div class="text-white">
+<div class="text-sm opacity-80">Günlük Hizmet</div>
+<div class="font-bold">08:00 - 23:00</div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative w-full max-w-md">
+<div class="aspect-square bg-primary-container rounded-full flex items-center justify-center relative overflow-hidden">
+<img alt="profesyonel şef" class="absolute inset-0 w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARtRboK2VqYc5c_nf7DJLRk7kipRotpV50K3jJd-dVtk_fN1OYCiEdy7LAuDXUWmlwpzbL-RTR1bvExKniPqNeO609vkuJ_CFgNGqaEcMcolaiRjyJv2l0IhAvyI7cE6GjaHGCxSeUsOCbkSePdJe3i_ZoG8VmUJpKFnNtHG3BBKL69TKvLS9QYU_X3hXt3XRW2AQ66iNeST1SS9X7u6crP6BmmFLhdGECSIPZ37_NJjSV4Gs7TDVCn1GxedG7xUEVlPwE3eTr0e8"/>
+<div class="relative z-10 text-center p-12">
+<div class="text-white text-6xl font-black mb-2">100%</div>
+<div class="text-on-primary-container font-bold uppercase tracking-widest text-sm">Müşteri Memnuniyeti</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-slate-100 dark:bg-slate-900 w-full py-12 px-6 mt-auto">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex flex-col gap-4">
+<span class="font-bold text-blue-900 dark:text-blue-100 text-xl font-headline">Battalgazi Belediyesi</span>
+<p class="text-slate-500 text-sm max-w-xs">Anadolu'nun kalbine modern vizyon ve tarihi köklerle hizmet veriyoruz.</p>
+<p class="text-slate-500 text-sm mt-4">© 2024 Battalgazi Belediyesi. Tüm hakları saklıdır.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-x-8 gap-y-4">
+<a class="text-slate-500 hover:text-blue-600 dark:hover:text-blue-300 transition-colors text-sm font-medium" href="#">Gizlilik Politikası</a>
+<a class="text-slate-500 hover:text-blue-600 dark:hover:text-blue-300 transition-colors text-sm font-medium" href="#">Kullanım Koşulları</a>
+<a class="text-slate-500 hover:text-blue-600 dark:hover:text-blue-300 transition-colors text-sm font-medium underline text-blue-700" href="#">Bize Ulaşın</a>
+<a class="text-slate-500 hover:text-blue-600 dark:hover:text-blue-300 transition-colors text-sm font-medium" href="#">Erişilebilirlik</a>
+</div>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-xl">share</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-xl">language</span>
+</a>
+</div>
+</div>
+</footer>
+
+<script>
+    // 1. VERİLER
+    const tesisVerileri = [
+        { t: "Yeşilçam Sosyal Tesisi", i: "https://lh3.googleusercontent.com/aida-public/AB6AXuDRkF3rkJCB_AY6mh6EKn-HAO47A4643mr3sC8zQ7MBEBrqeDN8LLkghi8gWfQhDydKl8L3CydP333dfGTxR3-dgdYyu_gbiZ-HSQUj3UmpD57CJ5SV_jWpMl6Gv67BV02OUsqY2AOFrS_fE4nMNQ_pMknApdgemN8KKThkcWeB9Ps3LPBAxVRbNfC4oeyiO6LxOPeaithyyyNF6WdT7-u9mKxGSikH247Ice7LuN348WpyMS5DlaAWIDYr42b3YVBa-lR2GTC6Hm8" },
+        { t: "Çınar Park Sosyal Tesisi", i: "https://lh3.googleusercontent.com/aida-public/AB6AXuDl_t9zly608CDMY5d_GF8HI3hvCeqGXp0ZCe3JhDEHCLJCxblHobcLGtQBx5j4TE2qQJZpuRb3dmz2-AnWZ7ViZ_ZNIkv_V-sDdasvgEcaXUstT0RuEtZHPb0QjHBuqAcNisIrBW9bzYl8YVma3PFgOannFBCSdjC9ZJPzwbQmvLK0SsivPGKhZ6kek2Vng3A2M5pXaF6h44Kn41kOgqlY73JgS3pBTcrz9b9AwozKueYboXVvb1O0GzmkNWKtkXxS_GvNLAfR-4k" },
+        { t: "Trafik Park Kafe", i: "https://lh3.googleusercontent.com/aida-public/AB6AXuA5BPmSWt8vbUHS0kmb0kdVex0W1DcSSJOD-2BkKyy8WC9qGaF1IjT4e14bavH9mTowVCTNLXv157MkRzswVIqet-GZBS_V_grlsNjiVBbYgLR1mAaLPODM5MiakaT7R3XVJgF6z8WN_dKBK_Ycl23lkraqT1pkN0IybJj4aNzDkDRu_Lfj-GgfZKJFzHoiTawwvl2jRIodLtkTl86qWP4frioDn8akl9YcJns0ip23TsvPGssZLPZsU74GjOPsxfYwg2zHNf4_5xA" },
+        { t: "Hastane Kafe", i: "https://lh3.googleusercontent.com/aida-public/AB6AXuC1XVty0Qi8zIpmOHGM733-PH-CZva-4p4gohHe4rneTcH5vef67LqSKCrpXuevXUXV1f9GSDDF-PPFMhwMRssd9wI6ZwmGDjzQ7lY2YklecxHmhNNm5dybzAF-vV_fl_5n8bClJTWtUm4iWH8gtHtey-BETRgDb5br8ju9bbh6qblDcshiy__9xB023kJW2k1TbsrjWt-jxjXf5qZm4iIxrrFohDrswigphWFs4kcSyWMTMfJkR3JjA13THf53OTXw2LaFwJG8Pkc" },
+        { t: "Kırkgöz Restoran", i: "https://lh3.googleusercontent.com/aida-public/AB6AXuCqDk5NhbF_vGufe17atVn8I-ygP9msP_0aNsEL2xcHAnefPrtIIbcsaR-4YDwAgjRec1F6GiS_ts3Mhb-oKs9NoggGEtU0xNC2PkwkyxnWpoWDd1pBU1vax3xCalYz8-ttCCY0QPnV7BKETzkqkMfJYTUgwrc3r5AGwK38yQeYdhHeti6F48y4WOO8Z6S4_mJOaNC1IENzBCNr8JdXtxioKflC5ul0JyiEgNKAMohIcako4pwplGkbzfIfK5KArPKvN_acVtZuMYM" },
+        { t: "Sosyal Yaşam Merkezi", i: "https://lh3.googleusercontent.com/aida-public/AB6AXuDIBDxdH1qC4t6YjfNQLpoP0f2tUCOsKUALMe3Jlym4WQ37ZEpdvj3o9A3UwwXa63aMyLPSXfvyWFv2-oIH_Yk6X_1-_9thmjXtqv6P4Z7qKSekU9IEb5_GpPpaJ55Oq0xpiN-MW6TymEIiVYtCapdu-mIAyyPwzBgbTI-UX3M328oYAt7zR8o18QDHs-plXAD9V-G_k-Lvwz-WzRTX82bmqAtItteR_6d_Dbj10D6Ib89wtMFf5CF0tj81kQYA3IfSV_93elA2QoM" },
+        { t: "Göztepe Olimpik Havuz", i: "https://lh3.googleusercontent.com/aida-public/AB6AXuD6ZvxK6OBaNw2wCrMd_wDDBi-fhYUMsZL6jT-K4nVFP_ICpidyIj3vyv17Q-PbEOjj5DdF0GT2N13OCOVm4RvtFHJ-rO0mmsw0cDLDrl2hkDGn2kx9bX3rid7U77-ES348zwHpNmzukZ2SnsksuSc78SFK2t7t_inZoKxIrliJCa9C90JCQ0gyazXW1zhjCUAVc2htiXkyoCvIjCy3jR8em_H179rEQmdcRQAm8hm5cV1r6lI1UkYT8L6MFfXBfsnjUzt7dwnZFpY" },
+        { t: "Engelsiz Yaşam Merkezi", i: "https://lh3.googleusercontent.com/aida-public/AB6AXuAZjbfiVgu7lqGxJ_Wck1E6mEQIxQ17p6MdbEumHp9nAR0sUdc-XChHDN-t05pQn15BRjCgAmKV0CTMD72unfmMdSatTDkL3MB04KHX37pRddQ6BJDVGZ7vBEAMBDEX-VHYKuEuKR1ln8ul-FjlshPfI-K2-clrI5Rl0Hdidn7z5KU42N9Pt0uDCYTudkI8ipviydQgUSTOPouGUIooI9xd7gFmr9z2wY2vINZlbBbqCqJI28apIWq18AWwaveJdJYn6rJyb6uFwXc" },
+        { t: "Kırkgöz Düğün Salonu", i: "https://lh3.googleusercontent.com/aida-public/AB6AXuD3F5qsEeDpNEFre8mjNBDUzRcm3LgcLUW1dbLg7V6TBGedXhvkCHHvU2qVaVQJOFwzDcjpEv39afhCM1pjU0yoO3FwhoPKf1wXmHJkbOjROe9LGx2p8MFMm303nfcYcD-kZINIkxxUKV9sV6tkTINgge4ZAwMD1VPRNskai7onSJJVvlqBzLyC68KTWMZnc1gzADeSGx5iQujATUv2ptrs12Cu8eGTbOU-umNKhLFMS9JD1NmxVuBbFChXDgR3Dz3gBkmyNNWnI4E" }
+    ];
+
+    let sira = 0;
+    let aktifResimId = 1; // Hangi resim etiketinin aktif olduğunu tutar
+
+    // 2. ELEMANLARI BUL
+    const titleEl = document.getElementById('hero-title');
+    const descEl = document.getElementById('hero-desc');
+    const dotsEl = document.getElementById('hero-dots');
+
+    // 3. NOKTALARI OLUŞTUR
+    if (dotsEl) {
+        dotsEl.innerHTML = ""; 
+        tesisVerileri.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.className = `w-12 h-1.5 rounded-full transition-all duration-500 ${index === 0 ? 'bg-white' : 'bg-white/30'}`;
+            dotsEl.appendChild(dot);
+        });
+    }
+
+    // 4. ANA SLIDER FONKSİYONU (Gri ekranı engelleyen versiyon)
+    function slaytiGuncelle() {
+        // Mevcut ve sonraki resim elementlerini seç
+        const suankiResim = document.getElementById(`hero-image-${aktifResimId}`);
+        aktifResimId = aktifResimId === 1 ? 2 : 1; 
+        const sonrakiResim = document.getElementById(`hero-image-${aktifResimId}`);
+
+        // Sırayı ilerlet
+        sira = (sira + 1) % tesisVerileri.length;
+        const veri = tesisVerileri[sira];
+
+        // Yeni resmi arka planda yükle
+        sonrakiResim.src = veri.i;
+
+        // Resim hazır olduğunda geçiş yap
+        sonrakiResim.onload = () => {
+            // Yazıyı karart
+            if (titleEl) titleEl.style.opacity = '0';
+
+            setTimeout(() => {
+                // Resimleri üst üste bindir (Cross-fade)
+                if (sonrakiResim) sonrakiResim.style.opacity = '1';
+                if (suankiResim) suankiResim.style.opacity = '0';
+
+                // İçeriği güncelle
+                if (titleEl) {
+                    titleEl.innerText = veri.t;
+                    titleEl.style.opacity = '1';
+                }
+                
+                if (descEl) descEl.innerText = ""; // undefined yazısını siler
+
+                // Noktaları güncelle
+                if (dotsEl) {
+                    Array.from(dotsEl.children).forEach((dot, idx) => {
+                        dot.className = `w-12 h-1.5 rounded-full transition-all duration-500 ${idx === sira ? 'bg-white' : 'bg-white/30'}`;
+                    });
+                }
+            }, 500);
+        };
+    }
+
+    // 5. BAŞLAT (Her 5 saniyede bir)
+    setInterval(slaytiGuncelle, 5000);
+</script>
